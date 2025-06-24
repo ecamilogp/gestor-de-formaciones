@@ -13,7 +13,7 @@ onMounted(() => {
   <div
     class="min-h-screen bg-[#171717] w-full flex flex-col justify-center items-center px-4 text-center"
   >
-    <div class="relative w-[500px] mt-52 z-0">
+    <div class="relative w-[500px] mt-52 z-0 translate-y-10">
       <img
         src="../assets/images/logo-2.svg"
         alt="Logo del gestor"
@@ -22,7 +22,7 @@ onMounted(() => {
       <img
         src="../assets/images/team-4.png"
         alt="Imagen del equipo"
-        class="team-image absolute bottom-4 left-1/2 w-full max-w-[480px] z-10 transform -translate-x-1/2"
+        class="team-image absolute bottom-4 left-1/2 w-full max-w-[480px] z-10 transform -translate-x-1/2 hover:scale-110"
         :class="{
           'brightness-0 invert-75': !imageColor,
           'brightness-100 invert-0': imageColor,
@@ -31,13 +31,13 @@ onMounted(() => {
       />
     </div>
 
-    <h1 class="mt-10 text-white font-bold text-xl sm:text-2xl md:text-3xl font-lato">
+    <h1 class="mt-3 text-white font-bold text-xl sm:text-2xl md:text-3xl font-lato">
       <span class="typing-effect">Bienvenidos al Gestor de Formaciones</span>
     </h1>
 
     <router-link
       to="/create-team"
-      class="text-white mt-5 bg-[#F2B71D] p-2 rounded-2xl w-50 underline"
+      class="text-white bg-[#F2B71D] text-[20px] p-2 rounded-2xl w-50 underline -translate-y-5"
     >
       iniciar
     </router-link>
