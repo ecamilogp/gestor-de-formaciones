@@ -22,7 +22,7 @@ const formTeam = ref<CreateTeam>({
   name: '',
   logo: '',
   id: 0,
-  players: 0,
+  players: [],
   color: '#f2b71d',
   ...props.updateTeam,
 })
@@ -37,7 +37,7 @@ watch(
       formTeam.value = { ...val }
       logoPreview.value = val.logo
     } else {
-      formTeam.value = { name: '', logo: '', id: 0, players: 0, color: '#f2b71d' }
+      formTeam.value = { name: '', logo: '', id: 0, players: [], color: '#f2b71d' }
       logoPreview.value = undefined
     }
   },
@@ -51,7 +51,7 @@ const closeDialog = () => {
 
 const saveTeam = () => {
   if (!formTeam.value.name || !formTeam.value.logo) {
-    showNotify('negative', 'Debes ingresar nombre y logo')
+    showNotify('negative', 'Debes ingresar nombre  y logo')
     return
   }
   emit('confirm', { ...formTeam.value })

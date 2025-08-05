@@ -37,7 +37,7 @@ onMounted(() => {
 
     <router-link
       to="/create-team"
-      class="text-white bg-[#F2B71D] text-[20px] p-2 rounded-2xl w-50 underline -translate-y-5"
+      class="text-white bg-[#F2B71D] text-[20px] p-2 rounded-2xl w-50 underline -translate-y-5 hover:bg-[#f2b61de7]"
     >
       iniciar
     </router-link>

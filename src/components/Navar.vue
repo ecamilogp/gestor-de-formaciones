@@ -33,22 +33,22 @@ import { RouterLink } from 'vue-router'
             Crear Equipo
           </router-link>
           <router-link
-            to="/team-formations "
+            to="/Create-players"
             class="menu-item text-white font-semibold hover:text-black"
             :class="{
-              'border-b-2 border-white': $route.path === '/team-formations ',
+              'border-b-2 border-white': $route.path === '/Create-players',
+            }"
+          >
+            Añadir jugadores
+          </router-link>
+          <router-link
+            to="/Team-formations"
+            class="menu-item text-white font-semibold hover:text-black"
+            :class="{
+              'border-b-2 border-white': $route.path === '/Team-formations',
             }"
           >
             Formaciones
-          </router-link>
-          <router-link
-            to="/trasnferList"
-            class="menu-item text-white font-semibold hover:text-black"
-            :class="{
-              'border-b-2 border-white': $route.path === '/trasnferList',
-            }"
-          >
-            Transferencias
           </router-link>
         </div>
       </template>
