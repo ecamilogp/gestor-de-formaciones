@@ -15,9 +15,20 @@ const router = createRouter({
       component: () => import('@/views/CreateTeam.vue'),
     },
     {
-      path: '/team-formations ',
+      path: '/Team-formations',
       name: 'formations',
       component: () => import('@/views/Formations.vue'),
+    },
+    {
+      path: '/Create-players',
+      name: 'CreatePlayers',
+      component: () => import('@/views/CreatePlayer.vue'),
+    },
+    {
+      path: '/:team/:id',
+      name: 'PlayersDetails',
+      component: () => import('@/views/PlayersDetails.vue'),
+      props: true,
     },
   ],
 })

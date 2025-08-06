@@ -2,6 +2,7 @@
 import Navar from '@/components/Navar.vue'
 import type { CreateTeam } from '@/interfaces/teamInterface'
 import { useTeamStore } from '@/stores/teamStore'
+import { usePlayerStore } from '@/stores/playerStore'
 import { onBeforeMount, ref } from 'vue'
 import ModalTeam from './ModalTeam.vue'
 import FormDeleteTeam from './FormDeleteTeam.vue'
@@ -11,6 +12,7 @@ const deleteModal = ref(false)
 const showImageDialog = ref(false)
 const selectedImage = ref<string | undefined>(undefined)
 const teamStore = useTeamStore()
+const playerStore = usePlayerStore()
 const updateTeam = ref<CreateTeam | undefined>(undefined)
 
 function openModal(team?: CreateTeam) {
@@ -51,6 +53,7 @@ function deleteTeam(id: number) {
 
 onBeforeMount(() => {
   teamStore.recoverTeam()
+  playerStore.recoverPlayer()
 })
 </script>
 
@@ -60,7 +63,7 @@ onBeforeMount(() => {
   <div class="mt-5 bg-gray-100 min-h-auto">
     <div class="max-w-6xl mx-auto">
       <div class="flex justify-center items-center mb-2">
-        <h1 class="text-2xl font-bold text-gray-700 text-center w-full">Lista de Equipos</h1>
+        <h1 class="text-4xl font-bold text-center w-full">Lista de Equipos</h1>
       </div>
 
       <div v-if="teamStore.team.length" class="overflow-x-auto bg-white shadow-2xl rounded-xl">
@@ -93,7 +96,7 @@ onBeforeMount(() => {
             <tr
               v-for="equipo in teamStore.team"
               :key="equipo.id"
-              class="hover:bg-gray-50 transition-colors duration-200"
+              class="hover:bg-stone-200 transition-colors duration-200"
             >
               <td class="px-6 py-4">
                 <img
@@ -112,7 +115,9 @@ onBeforeMount(() => {
                 />
               </td>
               <td class="px-6 py-4 text-gray-800 font-semibold">{{ equipo.name }}</td>
-              <td class="px-6 py-4 text-center text-gray-700">{{ equipo.players }}</td>
+              <td class="px-6 py-4 text-center text-gray-700">
+                {{ playerStore.getPlayersByTeam(equipo.id).length }}
+              </td>
               <td class="px-6 py-4 text-center">
                 <div class="flex justify-center gap-3">
                   <q-btn
