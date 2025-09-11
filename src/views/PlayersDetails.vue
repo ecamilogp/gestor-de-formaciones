@@ -1,41 +1,69 @@
 <script setup lang="ts">
-import { ref, computed, onMounted } from 'vue'
+import { ref, computed, onMounted, onBeforeMount } from 'vue'
 import { useRoute } from 'vue-router'
 import { useTeamStore } from '@/stores/teamStore'
 import { usePlayerStore } from '@/stores/playerStore'
 import Navar from '@/components/Navar.vue'
 import ModalPlayer from './ModalPlayer.vue'
 import type { CreatePlayer } from '@/interfaces/playerInterface'
+import FormDeletePlayer from './FormDeletePlayer.vue'
 
 const route = useRoute()
 const teamStore = useTeamStore()
 const playerStore = usePlayerStore()
 
 const teamId = Number(route.params.id)
-const teamName = route.params.team as string
+const teamName = computed(() => route.params.team as string)
 
-const team = teamStore.team.find((t) => t.id === teamId)
+const team = computed(() => teamStore.team.find((t) => t.id === teamId))
 
-const logo = team?.logo || ''
-const color = team?.color || '#0D1117'
+const logo = computed(() => team.value?.logo || '')
+const color = computed(() => team.value?.color || '#0D1117')
 
 const isModalOpen = ref(false)
-const playerToEdit = ref<CreatePlayer | null>(null)
+const deleteModal = ref(false)
 
-const openAddPlayerModal = () => {
-  playerToEdit.value = null
-  isModalOpen.value = true
-}
-
-const handleConfirm = (player: CreatePlayer) => {
-  playerStore.addPlayer({ ...player, teamId })
-  isModalOpen.value = false
-}
-
-// Computed para obtener jugadores del equipo
+const updatePlayer = ref<CreatePlayer | undefined>(undefined)
 const teamPlayers = computed(() => playerStore.getPlayersByTeam(teamId))
 
-onMounted(() => {
+function openModal(player?: CreatePlayer) {
+  isModalOpen.value = true
+  updatePlayer.value = player
+}
+
+const openDeleteModal = (player: CreatePlayer) => {
+  playerStore.setCurrentPlayer(player)
+  deleteModal.value = true
+}
+
+function closeModal() {
+  isModalOpen.value = false
+  updatePlayer.value = undefined
+}
+
+function closeDeleteModal() {
+  deleteModal.value = false
+}
+
+async function savePlayer(player: CreatePlayer) {
+  try {
+    if (updatePlayer.value) {
+      playerStore.updatePlayer(player)
+    } else {
+      playerStore.addPlayer({ ...player, teamId })
+    }
+    closeModal()
+  } catch (error) {
+    console.log(error)
+  }
+}
+
+function deletePlayer(id: number) {
+  playerStore.deletePlayer(id)
+}
+
+onBeforeMount(() => {
+  teamStore.recoverTeam()
   playerStore.recoverPlayer()
 })
 </script>
@@ -44,7 +72,7 @@ onMounted(() => {
   <Navar />
 
   <div class="flex w-full mt-4">
-    <!-- Tabla izquierda (logo) -->
+    <!-- Tabla izquierda  -->
     <div class="w-1/2 flex justify-center">
       <table class="w-11/12 divide-y divide-gray-300 shadow-2xl">
         <thead :style="{ backgroundColor: color }">
@@ -55,7 +83,7 @@ onMounted(() => {
         <tbody>
           <tr>
             <td class="p-5 flex justify-center bg-zinc-300">
-              <img :src="logo" alt="logo de equipo" class="h-[450px] w-full object-contain" />
+              <img :src="logo" alt="logo de equipo" class="h-[510px] w-full object-contain" />
             </td>
           </tr>
         </tbody>
@@ -97,8 +125,25 @@ onMounted(() => {
               {{ player.position }}
             </td>
             <td class="px-4 py-4 text-center space-x-2">
-              <button class="text-blue-600 hover:text-blue-800 font-medium">Editar</button>
-              <button class="text-red-600 hover:text-red-800 font-medium">Eliminar</button>
+              <q-btn
+                class="mr-3"
+                color="blue"
+                icon="edit"
+                size="sm"
+                round
+                dense
+                title="Editar"
+                @click="openModal(player)"
+              />
+              <q-btn
+                color="negative"
+                icon="delete"
+                size="sm"
+                round
+                dense
+                @click="openDeleteModal(player)"
+                title="Eliminar"
+              />
             </td>
           </tr>
         </tbody>
@@ -106,23 +151,29 @@ onMounted(() => {
     </div>
   </div>
 
-  <!-- Botón -->
   <div class="w-full flex justify-center">
     <q-btn
       color="positive"
       icon="add"
       size="sm"
-      @click="openAddPlayerModal"
+      @click="openModal()"
       label="añadir jugador"
       class="mt-5"
     />
   </div>
 
-  <!-- Modal -->
   <ModalPlayer
+    v-if="isModalOpen"
     v-model="isModalOpen"
     :team-id="teamId"
-    @confirm="handleConfirm"
-    @cancel="isModalOpen = false"
+    :update-player="updatePlayer"
+    @confirm="savePlayer($event)"
+    @cancel="closeModal"
+  />
+
+  <FormDeletePlayer
+    v-if="deleteModal"
+    @confirm="deletePlayer(playerStore.currentPlayer.id)"
+    @cancel="closeDeleteModal"
   />
 </template>

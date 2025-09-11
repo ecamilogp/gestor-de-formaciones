@@ -3,6 +3,7 @@ const emit = defineEmits(['confirm', 'cancel'])
 
 function deleteTeam() {
   emit('confirm')
+  showNotify('negative', 'Equipo eliminado correctamente')
   closeDeleteModal()
 }
 
