@@ -4,8 +4,8 @@ import showNotify from '@/utils/showNotify'
 import { ref, watch } from 'vue'
 
 const props = defineProps<{
-  modelValue: boolean
   updatePlayer?: CreatePlayer
+  modelValue: boolean
 }>()
 
 const emit = defineEmits<{
@@ -82,7 +82,7 @@ const savePlayer = () => {
 <template>
   <q-dialog v-model="localShowModal" persistent>
     <q-card class="q-pa-md" style="width: 400px; max-width: 90vw">
-      <q-card-section class="bg-gradient-to-l from-black to-blue-500 text-white font-semibold">
+      <q-card-section class="bg-gradient-to-l from-black to-yellow-500 text-white font-semibold">
         <div class="text-2xl text-center">
           {{ props.updatePlayer ? 'Editar Jugador' : 'Crear Jugador' }}
         </div>
@@ -90,18 +90,10 @@ const savePlayer = () => {
 
       <q-card-section>
         <q-form @submit.prevent="savePlayer" class="q-gutter-md">
-          <q-input
-            v-model="formPlayer.name"
-            label="Nombres"
-            dense
-            outlined
-            color="primary"
-            required
-          />
+          <q-input v-model="formPlayer.name" label="Nombres" outlined color="primary" required />
           <q-input
             v-model="formPlayer.lastName"
             label="Apellidos"
-            dense
             outlined
             color="primary"
             required
@@ -110,7 +102,6 @@ const savePlayer = () => {
             v-model="formPlayer.number"
             label="Número"
             type="number"
-            dense
             outlined
             color="primary"
             required
@@ -118,7 +109,6 @@ const savePlayer = () => {
           <q-input
             v-model="formPlayer.position"
             label="Posición"
-            dense
             outlined
             color="primary"
             required
